@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2783,11 +2783,11 @@
 </ul>
 <p>Access requests from the CEF overlay use the same <code>ACCESS_REQUEST</code> IPC message as the browser extension, routed through the agent to <code>POST /api/access-request</code>.</p>
 <div class="admonition note">
-<p class="admonition-title">Building the overlay helper</p>
+<p class="admonition-title">Linux overlay helper</p>
 <p>The helper requires the <code>cef-overlay</code> Cargo feature:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cargo<span class="w"> </span>build<span class="w"> </span>--release<span class="w"> </span>--bin<span class="w"> </span>guardian-overlay-helper<span class="w"> </span>--features<span class="w"> </span>cef-overlay
 </code></pre></div>
-<p>CEF shared libraries are downloaded automatically at build time.  For production bundles, use the <code>bundle-cef-app</code> utility from <a href="https://github.com/tauri-apps/cef-rs">cef-rs</a> to assemble the required runtime layout alongside the binary.</p>
+<p>CEF shared libraries are downloaded automatically at build time. Linux release builds bundle the helper with the CEF runtime using <code>cef::build_util::linux::bundle</code> from <a href="https://github.com/tauri-apps/cef-rs">cef-rs</a>. New Linux releases publish this bundle for x86_64; the installer installs it by default. Pass <code>--without-overlay</code> to skip the larger CEF download, or <code>--with-overlay</code> to explicitly request it. ARM64 Linux currently has no published CEF overlay bundle.</p>
 </div>
 <h3 id="windows-agent">Windows Agent<a class="headerlink" href="#windows-agent" title="Permanent link">&para;</a></h3>
 <p>The Windows agent handles <code>show_overlay</code> and <code>dismiss_overlay</code> commands via the same <code>command_request</code> WebSocket protocol.  The <code>guardian-overlay-helper.exe</code> binary uses the same CEF kiosk window (<code>cef-overlay</code> feature) and forwards access requests via the <code>\\.\pipe\guardian-agent-ipc</code> named pipe.</p>
@@ -2915,10 +2915,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "content.code.copy", "content.action.edit", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
