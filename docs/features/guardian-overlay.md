@@ -53,14 +53,14 @@ The Linux agent receives `show_overlay` and `dismiss_overlay` commands from the 
 
 Access requests from the CEF overlay use the same `ACCESS_REQUEST` IPC message as the browser extension, routed through the agent to `POST /api/access-request`.
 
-!!! note "Building the overlay helper"
+!!! note "Linux overlay helper"
     The helper requires the `cef-overlay` Cargo feature:
 
     ```bash
     cargo build --release --bin guardian-overlay-helper --features cef-overlay
     ```
 
-    CEF shared libraries are downloaded automatically at build time.  For production bundles, use the `bundle-cef-app` utility from [cef-rs](https://github.com/tauri-apps/cef-rs) to assemble the required runtime layout alongside the binary.
+    CEF shared libraries are downloaded automatically at build time. Linux release builds bundle the helper with the CEF runtime using `cef::build_util::linux::bundle` from [cef-rs](https://github.com/tauri-apps/cef-rs). New Linux releases publish this bundle for x86_64; the installer installs it by default. Pass `--without-overlay` to skip the larger CEF download, or `--with-overlay` to explicitly request it. ARM64 Linux currently has no published CEF overlay bundle.
 
 ### Windows Agent
 
