@@ -160,6 +160,7 @@ Local release signing uses the same variables via `ANDROID_KEYSTORE_PATH` or `an
 | Screen time enforcement | Device Admin (`GuardianDeviceAdminReceiver`) |
 | App usage monitoring | `PACKAGE_USAGE_STATS` (Usage Access) |
 | Installed app inventory | `PackageManager` (launcher-visible apps; no extra permission beyond normal install visibility) |
+| File browser | `MANAGE_EXTERNAL_STORAGE` (Android 11+, special all-files access granted in Settings) and legacy read/write storage permissions on Android 10 and older; other apps' `Android/data` and `Android/obb` folders remain inaccessible |
 | Web/domain policies | `VpnService` consent |
 | Boot persistence | `RECEIVE_BOOT_COMPLETED` |
 

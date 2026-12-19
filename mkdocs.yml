@@ -100,6 +100,7 @@ nav:
       - Unenroll & factory reset: workflows/unenroll-and-factory-reset.md
   - Features:
       - App discovery: features/app-discovery.md
+      - File browser: features/file-browser.md
       - Screenshots: features/screenshots.md
       - Device restrictions: features/device-restrictions.md
       - Browser restrictions: features/browser-restrictions.md
