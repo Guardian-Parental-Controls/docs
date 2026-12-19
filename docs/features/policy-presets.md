@@ -14,7 +14,7 @@ Higher bypass risk applies **stricter** lockdown within the same age bracket (mo
 | Curated filter packs | Subscribes marketplace blocklists (replaces existing marketplace subscriptions only) |
 | Daily screen time | Weekday and weekend hour limits on the weekly schedule |
 | Guardian Space overlay | Sets overlay age tier (`under8`, `eight12`, or `teen`) from the age bracket |
-| Linux device restrictions | Per linked Linux/Windows mapping: polkit, terminal, install blocks |
+| Linux device restrictions | Per linked Linux/Windows mapping: polkit, terminal, install blocks, network/SMB isolation, AppImage/portable app blocks (new network/portable toggles default off) |
 | Android device restrictions | Per linked Android device: developer options, install blocks, USB, factory reset, user-management restrictions |
 | Anti-bypass app blocks | Medium/high presets block Island, Shelter, Test DPC, Tasker, Samsung Internet |
 | Chrome browser policies | SafeSearch, YouTube restrict, extension blocking, etc. |
