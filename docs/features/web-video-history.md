@@ -32,18 +32,19 @@ The Chrome extension uses `chrome.tabs.onUpdated` and `chrome.webNavigation` API
 ### Building the extension
 
 The CRX is built in CI as part of the server image workflow:
-- **Release tags** (`v1.2.3`): extension version is `1.2.3` (the `v` prefix is stripped).
-- **Nightly builds** (`master`): extension version is `0.0.0`.
-- The signing key is supplied via the `EXTENSION_SIGNING_KEY_PEM` GitHub Actions secret (contents of `server/static/extensions/key.pem`). The key must remain stable so the Chrome extension ID does not change.
+- **Release candidates**: extension version is the release version (for example `1.2.3`).
+- **Nightly builds** (`master`): extension version is `<manifest.version>.<workflow run number>` so every build supersedes the previous one.
+- The signing key is supplied via the `EXTENSION_SIGNING_KEY_PEM` GitHub Actions secret (contents of `server/static/extensions/key.pem`). The key must remain stable so the Chrome extension ID does not change; `package-extension.py` refuses to package with a key that would change the existing `extension_id.txt` unless `--allow-id-change` is passed.
+- Publishing builds (master pushes and release candidates) fail if `EXTENSION_SIGNING_KEY_PEM` is missing instead of silently shipping the committed CRX.
 
 Local build:
 
 ```bash
 pip install crx3 cryptography
-python3 scripts/package-extension.py --version 1.2.3
+python3 scripts/package-extension.py --version 1.2.3 --require-existing-key
 ```
 
-The packaged version is written to `server/static/extensions/extension_version.txt` and served in the Chrome update manifest at `/api/extensions/update`.
+The packaged version is written to `server/static/extensions/extension_version.txt` and served in the Chrome update manifest at `/api/extensions/update`. If `extension_version.txt` is absent, the server reads the version from the `manifest.json` inside the served CRX so the update manifest never advertises `0.0.0` below the installed extension version.
 
 ---
 
