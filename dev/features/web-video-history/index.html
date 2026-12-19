@@ -2605,14 +2605,15 @@
 - Packs video logs as a unified <code>VIDEO_LOG</code> IPC payload (with a <code>platform</code> field) and forwards them via Native Messaging to the Rust agent, which routes them to <code>/api/video/log</code>.</p>
 <h3 id="building-the-extension">Building the extension<a class="headerlink" href="#building-the-extension" title="Permanent link">&para;</a></h3>
 <p>The CRX is built in CI as part of the server image workflow:
-- <strong>Release tags</strong> (<code>v1.2.3</code>): extension version is <code>1.2.3</code> (the <code>v</code> prefix is stripped).
-- <strong>Nightly builds</strong> (<code>master</code>): extension version is <code>0.0.0</code>.
-- The signing key is supplied via the <code>EXTENSION_SIGNING_KEY_PEM</code> GitHub Actions secret (contents of <code>server/static/extensions/key.pem</code>). The key must remain stable so the Chrome extension ID does not change.</p>
+- <strong>Release candidates</strong>: extension version is the release version (for example <code>1.2.3</code>).
+- <strong>Nightly builds</strong> (<code>master</code>): extension version is <code>&lt;manifest.version&gt;.&lt;workflow run number&gt;</code> so every build supersedes the previous one.
+- The signing key is supplied via the <code>EXTENSION_SIGNING_KEY_PEM</code> GitHub Actions secret (contents of <code>server/static/extensions/key.pem</code>). The key must remain stable so the Chrome extension ID does not change; <code>package-extension.py</code> refuses to package with a key that would change the existing <code>extension_id.txt</code> unless <code>--allow-id-change</code> is passed.
+- Publishing builds (master pushes and release candidates) fail if <code>EXTENSION_SIGNING_KEY_PEM</code> is missing instead of silently shipping the committed CRX.</p>
 <p>Local build:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>crx3<span class="w"> </span>cryptography
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python3<span class="w"> </span>scripts/package-extension.py<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.2.3
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python3<span class="w"> </span>scripts/package-extension.py<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.2.3<span class="w"> </span>--require-existing-key
 </code></pre></div>
-<p>The packaged version is written to <code>server/static/extensions/extension_version.txt</code> and served in the Chrome update manifest at <code>/api/extensions/update</code>.</p>
+<p>The packaged version is written to <code>server/static/extensions/extension_version.txt</code> and served in the Chrome update manifest at <code>/api/extensions/update</code>. If <code>extension_version.txt</code> is absent, the server reads the version from the <code>manifest.json</code> inside the served CRX so the update manifest never advertises <code>0.0.0</code> below the installed extension version.</p>
 <hr />
 <h2 id="server-configuration">Server Configuration<a class="headerlink" href="#server-configuration" title="Permanent link">&para;</a></h2>
 <p>Configure settings in <strong>Settings</strong>:</p>
