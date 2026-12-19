@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1981,6 +1981,8 @@
       
         
       
+        
+      
     
     
     
@@ -2041,6 +2043,34 @@
     
   
     App discovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/file-browser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File browser
   
 
     
@@ -3325,6 +3355,10 @@
 <tr>
 <td>Installed app inventory</td>
 <td><code>PackageManager</code> (launcher-visible apps; no extra permission beyond normal install visibility)</td>
+</tr>
+<tr>
+<td>File browser</td>
+<td><code>MANAGE_EXTERNAL_STORAGE</code> (Android 11+, special all-files access granted in Settings) and legacy read/write storage permissions on Android 10 and older; other apps' <code>Android/data</code> and <code>Android/obb</code> folders remain inaccessible</td>
 </tr>
 <tr>
 <td>Web/domain policies</td>
