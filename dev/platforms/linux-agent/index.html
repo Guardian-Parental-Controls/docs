@@ -921,6 +921,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#network-isolation-smb-and-portable-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network isolation, SMB, and portable execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#catalog-vs-active-session-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2517,6 +2528,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#network-isolation-smb-and-portable-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network isolation, SMB, and portable execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#catalog-vs-active-session-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2657,12 +2679,39 @@
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">      </span><span class="nt">"bluetoothDisabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="p">},</span>
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="nt">"exec"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">      </span><span class="nt">"terminalAccessDisabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="p">},</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="nt">"supportMessage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"This setting is managed by your parent through TimeKpr."</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="p">}</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">      </span><span class="nt">"terminalAccessDisabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">      </span><span class="nt">"appimageExecutionDisabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">      </span><span class="nt">"portableAppExecutionDisabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="nt">"network"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">      </span><span class="nt">"directNetworkAccessDisabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">      </span><span class="nt">"smbAccessDisabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">    </span><span class="nt">"supportMessage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"This setting is managed by your parent through TimeKpr."</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="p">}</span>
 </code></pre></div>
+<h3 id="network-isolation-smb-and-portable-execution">Network isolation, SMB, and portable execution<a class="headerlink" href="#network-isolation-smb-and-portable-execution" title="Permanent link">&para;</a></h3>
+<p><code>network.directNetworkAccessDisabled</code> turns the mapped account into a default-deny endpoint:</p>
+<ul>
+<li><code>systemd</code> drop-in <code>/etc/systemd/system/user-&lt;uid&gt;.slice.d/50-guardian-network.conf</code> sets <code>IPAddressDeny=any</code> for the account slice (and the live slice is updated with <code>systemctl set-property --runtime</code> when present).</li>
+<li>The nftables table <code>inet guardian_network_control</code> rejects all output owned by the UID except IPv4 traffic from the root-owned <code>guardian-browser-&lt;uid&gt;</code> cgroup to that account's local proxy address/port. An input chain allows only the proxy's reply and drops other inbound traffic to that cgroup. This catches processes launched by system services outside the user slice too.</li>
+<li>The agent creates <code>/sys/fs/cgroup/guardian-browser-&lt;uid&gt;</code> on the unified cgroup v2 hierarchy. The directory is kept across browser launches so its nftables cgroupv2 match stays valid, and is removed when no longer needed and empty.</li>
+<li>The agent runs a per-account HTTP egress proxy on <code>127.64.&lt;uid hi&gt;.&lt;uid lo&gt;:31280</code> (for example UID 1000 → <code>127.64.3.232:31280</code>). It allows only public-destination port 443 <code>CONNECT</code> and port 80 plain HTTP, validates DNS answers and resolved IPs, applies the account's domain blocklist/allow rules, and strips proxy/hop-by-hop headers. Private, loopback, link-local, CGNAT, and IP-literal targets are rejected.</li>
+<li>A managed browser is opened through <code>/usr/local/bin/guardian-browser</code> (installed by the install script, which runs <code>guardian-agent --managed-browser</code>). The installer also adds <code>/usr/share/applications/guardian-browser.desktop</code> so <strong>Guardian Browser</strong> appears in the application menu and can handle HTTP/HTTPS links. The wrapper sends an authenticated peer-UID IPC request to the root agent, which spawns the browser, moves it into <code>guardian-browser-&lt;uid&gt;</code>, drops supplementary groups and switches to the child UID/GID, then starts it with fixed proxy flags, <code>--disable-quic</code>, and non-proxied WebRTC restrictions. Chrome policy also writes fixed proxy, QUIC-off, DoH-off, and WebRTC-off settings while an isolated session is active.</li>
+<li>For accounts with <code>directNetworkAccessDisabled</code>, the agent saves the existing XDG default handlers to <code>/var/lib/guardian-agent/browser-defaults/&lt;uid&gt;.json</code> and sets <code>guardian-browser.desktop</code> as the default for HTTP, HTTPS, HTML, and XHTML in the user's <code>~/.config/mimeapps.list</code>. The edit is performed by a helper subprocess dropped to the target UID, so the root agent never writes into an untrusted home directory. When isolation is disabled or the agent is unenrolled, the previous handlers are restored (only where the current handler is still <code>guardian-browser.desktop</code>). For accounts without direct-network isolation, the launcher opens the installed browser normally as that user, so the desktop entry is safe to use for parents and other unrestricted accounts.</li>
+<li><code>network.smbAccessDisabled</code> blocks TCP/UDP ports 137, 138, 139, and 445 in both directions for the UID via the same nftables table, covering client connections and server responses when full isolation is not enabled. Standard SMB uses privileged port 445 for servers, but strict isolation is still recommended to stop SMB and all other protocols on every port.</li>
+<li><code>exec.appimageExecutionDisabled</code> detects AppImage ELF magic (<code>AI\x01</code>/<code>AI\x02</code> at offset 8) or <code>.AppImage</code>/<code>.appimage</code> names and blocks execution via the netlink exec monitor. <code>exec.portableAppExecutionDisabled</code> blocks ELF executables under user-writable/removable locations (home outside installed-app roots, <code>/tmp</code>, <code>/var/tmp</code>, <code>/dev/shm</code>, <code>/media</code>, <code>/run/media</code>, <code>/mnt</code>). Both controls apply to every mapped username in the catalog, not only the active seat0 session.</li>
+</ul>
+<p>Sync returns an error (and the server keeps the policy unsynced) if the proxy cannot bind, nftables rules fail, or systemd enforcement fails. <code>directNetworkAccessDisabled</code> does <strong>not</strong> rely on signatures, DPI, ports, or AppImage names for P2P; custom apps have no direct network path at all. Known limitations:</p>
+<ul>
+<li>Linux only; requires systemd cgroup v2 IP filtering for user slices, a unified cgroup v2 mount at <code>/sys/fs/cgroup</code>, nftables with <code>socket cgroupv2</code> support, and a non-Snap Chrome/Chromium/Brave/Edge binary. Snap-confined browsers are skipped because snap-confine wrapper confinement is not compatible with the managed browser cgroup.</li>
+<li>The managed browser still reaches normal public web content through ports 80/443. It is not a P2P classifier, so browser-based web apps and HTTPS relays remain web traffic; QUIC/DoH/direct WebRTC are disabled.</li>
+<li>AppImage and portable-app kill happens on exec notification (the same post-exec race as terminal/AppArmor exec rules). Direct-network isolation removes network access before launch; local execution blocking is a best-effort local control.</li>
+<li>Portable classification covers ELF executables; interpreted scripts run by shells/interpreters are governed by terminal/app policies. Installed Flatpak/Snap/Steam directories under the home directory are excluded.</li>
+<li>SMB blocking is limited to the standard SMB/NetBIOS TCP/UDP ports; use direct-network isolation for complete protocol isolation. Nftables owner rules do not change host firewall policy for other users.</li>
+<li>Default-browser integration relies on XDG <code>mimeapps.list</code> handling in the desktop environment. If the user's home directory is not writable or the desktop ignores XDG defaults, users can still launch <code>/usr/local/bin/guardian-browser</code> manually; failures are logged without undoing network isolation.</li>
+</ul>
 <h3 id="catalog-vs-active-session-enforcement">Catalog vs active-session enforcement<a class="headerlink" href="#catalog-vs-active-session-enforcement" title="Permanent link">&para;</a></h3>
 <p>The agent keeps two layers of state:</p>
 <ol>
@@ -2692,6 +2741,22 @@
 <td><code>bluetoothDisabled</code></td>
 <td><code>rfkill block bluetooth</code> when the active session user’s policy disables it (device-wide; hardware switches may override)</td>
 </tr>
+<tr>
+<td><code>appimageExecutionDisabled</code></td>
+<td>Netlink exec monitor kills AppImage ELF magic/extension matches for every mapped user</td>
+</tr>
+<tr>
+<td><code>portableAppExecutionDisabled</code></td>
+<td>Netlink exec monitor kills ELF executables in user-writable/removable portable locations for every mapped user</td>
+</tr>
+<tr>
+<td><code>network.directNetworkAccessDisabled</code></td>
+<td>Default-deny user slice BPF + UID firewall; root local proxy and managed browser scope only</td>
+</tr>
+<tr>
+<td><code>network.smbAccessDisabled</code></td>
+<td>UID firewall rejects TCP/UDP 137–139 and 445 outbound and server-response traffic</td>
+</tr>
 </tbody>
 </table>
 <p>Terminal blocking covers common paths such as <code>/usr/bin/bash</code>, <code>/bin/sh</code>, <code>/usr/bin/konsole</code>, and <code>/usr/bin/gnome-terminal</code>. Custom shells or interpreters are not blocked in v1.</p>
@@ -2706,6 +2771,8 @@
 <li>Re-launch Steam — it should start normally.</li>
 <li>Assign a domain blocklist with <code>approval_on_block</code>; visit a blocked site.</li>
 <li>Confirm a desktop notification and pending domain request; approve the domain grant; site resolves.</li>
+<li>Enable <strong>Block direct network access</strong> for a mapped Linux child, sync, and confirm <code>curl</code>/DNS from that account fail directly while clicking an HTTP/HTTPS link opens the managed browser through the filtered proxy and a blocked domain is refused. Confirm the application menu entry <strong>Guardian Browser</strong> opens the managed browser and that disabling the toggle restores the previous default handlers.</li>
+<li>Toggle <strong>Block SMB</strong>, <strong>Block AppImages</strong>, and <strong>Block portable apps</strong> individually and verify standard SMB ports, an <code>.AppImage</code>, and an ELF under <code>~/Downloads</code> are stopped while package-installed apps remain available.</li>
 </ol>
 <h2 id="auto-update-integrity">Auto-update integrity<a class="headerlink" href="#auto-update-integrity" title="Permanent link">&para;</a></h2>
 <p>When the server reports a version mismatch, the agent automatically downloads the matching GitHub release tarball (<code>.tar.gz</code>) along with its companion <code>.sha256</code> checksum file.</p>

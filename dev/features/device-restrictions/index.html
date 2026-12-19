@@ -1751,6 +1751,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Linux (sync_linux_device_policy)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#network-isolation-and-the-managed-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network isolation and the managed browser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2418,6 +2435,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Linux (sync_linux_device_policy)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#network-isolation-and-the-managed-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network isolation and the managed browser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2492,7 +2526,7 @@
 <h1 id="device-restrictions">Device restrictions<a class="headerlink" href="#device-restrictions" title="Permanent link">&para;</a></h1>
 <p>Platform-specific hardware and system restrictions configured per <strong>device mapping</strong> in the admin UI.</p>
 <h2 id="linux-sync_linux_device_policy">Linux (<code>sync_linux_device_policy</code>)<a class="headerlink" href="#linux-sync_linux_device_policy" title="Permanent link">&para;</a></h2>
-<p>Polkit rules, Bluetooth rfkill, and terminal exec blocking for the <strong>active seat0 session user</strong> only.</p>
+<p>Polkit rules, Bluetooth rfkill, and terminal exec blocking apply to the <strong>active seat0 session user</strong>. Network isolation, SMB blocking, AppImage blocking, and portable-app blocking apply to <strong>each mapped Linux account independently of the active session</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -2511,11 +2545,32 @@
 </tr>
 <tr>
 <td>Exec</td>
-<td>Terminal/shell blocking via process monitor</td>
+<td>Terminal/shell blocking via process monitor; AppImage and user-writable/removable portable ELF blocking</td>
+</tr>
+<tr>
+<td>Network isolation</td>
+<td><code>direct_network_access_disabled</code>: no direct internet/LAN/DNS/inbound traffic for the protected account; only the Guardian-managed browser reaches a local filtered egress proxy</td>
+</tr>
+<tr>
+<td>SMB</td>
+<td><code>smb_access_disabled</code>: block standard SMB/NetBIOS TCP/UDP ports 137–139 and 445, including server responses</td>
 </tr>
 </tbody>
 </table>
 <p>Catalog stored in <code>/var/lib/guardian-agent/linux-device-policy.json</code>. See <a href="../../platforms/linux-agent/">Linux agent</a>. For browser-specific security policies (like Incognito blocking and YouTube restricted mode), see <a href="../browser-restrictions/">Browser restrictions</a>.</p>
+<h3 id="network-isolation-and-the-managed-browser">Network isolation and the managed browser<a class="headerlink" href="#network-isolation-and-the-managed-browser" title="Permanent link">&para;</a></h3>
+<p>Direct-network isolation is <strong>default-deny at the OS/network level</strong>, not P2P traffic classification:</p>
+<ul>
+<li>The mapped account's <code>user-&lt;uid&gt;.slice</code> gets <code>IPAddressDeny=any</code>, and an nftables table (<code>inet guardian_network_control</code>) rejects output owned by the UID except traffic from that account's <code>guardian-browser-&lt;uid&gt;</code> cgroup.</li>
+<li>A root-owned local HTTP proxy listens on a per-account loopback address (<code>127.64.x.y:31280</code>). Only the account's <code>guardian-browser-&lt;uid&gt;</code> cgroup can reach that proxy address/port; nftables input rules also drop unsolicited inbound traffic to the browser cgroup. Arbitrary apps cannot use the proxy.</li>
+<li>The proxy accepts web traffic only: <code>CONNECT</code> to public port 443, plain HTTP to public port 80. It rejects IP literals, local/private destinations, and hostnames blocked by the account's domain policies, and re-validates every resolved IP to block SSRF/DNS-rebinding to LAN/loopback addresses.</li>
+<li><code>guardian-browser</code> asks the root agent to launch Chrome/Chromium/Brave/Edge as the mapped user inside <code>guardian-browser-&lt;uid&gt;</code>, forced through the proxy with QUIC, DoH, and non-proxied WebRTC disabled by Chrome policy and command-line flags.</li>
+<li>The installer adds a <strong>Guardian Browser</strong> desktop entry, and the agent sets it as the isolated account's default HTTP/HTTPS/HTML handler in <code>~/.config/mimeapps.list</code> so links clicked in other apps open the managed browser. The previous handlers are saved and restored when isolation is disabled. For unrestricted accounts the launcher opens the normal installed browser.</li>
+<li>If the proxy cannot bind, firewall rules fail, or systemd enforcement fails, the sync command fails rather than reporting success; the server keeps the policy in sync-pending/error state.</li>
+<li>P2P, SMB, custom encrypted apps, and arbitrary ports all have no route because direct network access is absent. The managed browser remains normal web browsing and can still use web applications.</li>
+</ul>
+<p>This requires a modern Linux host with systemd (user-slice cgroup v2 IP access filters), nftables with <code>socket cgroupv2</code> support, a unified cgroup v2 mount at <code>/sys/fs/cgroup</code>, and a supported non-Snap Chromium-family browser. It is not available on Windows or Android yet. See <a href="../../platforms/linux-agent/">Linux agent</a> for limitations, including the post-exec AppImage/portable blocking race.</p>
+<p>The new Linux toggles default to <strong>off</strong> in policy presets (<code>direct_network_access_disabled</code>, <code>smb_access_disabled</code>, <code>appimage_execution_disabled</code>, <code>portable_app_execution_disabled</code>).</p>
 <h2 id="android-sync_android_device_policy">Android (<code>sync_android_device_policy</code>)<a class="headerlink" href="#android-sync_android_device_policy" title="Permanent link">&para;</a></h2>
 <p>AMAPI-aligned fields pushed to Device Owner agents:</p>
 <ul>
