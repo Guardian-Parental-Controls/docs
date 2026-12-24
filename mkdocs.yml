@@ -71,6 +71,7 @@ nav:
   - Getting started:
       - Overview: getting-started/overview.md
       - vs commercial parental controls: getting-started/comparison.md
+      - Licensing: licensing.md
       - Server deployment: getting-started/server-deployment.md
       - Migrating from 0.x: getting-started/v1-migration.md
       - Configuration: getting-started/configuration.md

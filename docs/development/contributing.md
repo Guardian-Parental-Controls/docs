@@ -53,6 +53,17 @@ cd android-agent && ./gradlew assembleDebug --no-daemon
 3. **Background work** — add toggle in `BackgroundTaskManager` with `TIMEKPR_TASKS_*` env flag
 4. **Alerts** — extend `ALLOWED_AGENT_ALERT_TYPES` and normalization in `agent_helper.py`
 
+## Contributor License Agreement
+
+Before a pull request can be merged, contributors must accept the
+[Guardian Contributor License Agreement](https://github.com/Guardian-Parental-Controls/platform/blob/master/CLA.md).
+The project uses hosted [CLA-Assistant](https://cla-assistant.io/) to collect
+signatures from pull requests. When you open a pull request, CLA-Assistant
+will comment with a link to sign; once signed, the `license/cla` status check
+passes. Maintainers and approved bots can be exempted in the CLA-Assistant
+dashboard. If you contribute on behalf of an employer or other organisation,
+contact <licensing@system32.uk> to arrange a corporate CLA.
+
 ## Testing
 
 Pytest fixtures live in `server/tests/conftest.py`; WebSocket tests use in-memory stubs. Run the full server suite before PRs using the project virtual environment:

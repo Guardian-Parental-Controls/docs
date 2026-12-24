@@ -1,6 +1,6 @@
 # Guardian vs commercial parental controls
 
-Guardian is a **self-hosted**, open-source parental control stack—not a subscription app from a vendor cloud. This page compares what Guardian offers against:
+Guardian is a **self-hosted**, source-available parental control stack—not a subscription app from a vendor cloud. It is free for personal and community use, noncommercial education, open research, and evaluation; commercial or organisational operational use requires a commercial licence. This page compares what Guardian offers against:
 
 - **Built-in platform tools** — Apple Screen Time, Google Family Link, Microsoft Family Safety (recommended first by many reviewers including [PCMag](https://uk.pcmag.com/parental-control-monitoring/67305/the-best-parental-control-software))
 - **Third-party subscription apps** — from roundups such as [PCMag 2026](https://uk.pcmag.com/parental-control-monitoring/67305/the-best-parental-control-software), [SafetyDetectives Windows 2026](https://www.safetydetectives.com/best-parental-control/windows/), [All About Cookies 2026](https://allaboutcookies.org/best-parental-control-apps), [SafeWise](https://www.safewise.com/kids-safety/parental-control-apps/), and common [Reddit r/software threads](https://www.reddit.com/r/software/comments/1l4rouh/what_is_the_best_parental_control_app_in_2025/) (Bark vs Qustodio vs Family Link debates)
@@ -102,7 +102,7 @@ Historical **Circle Home Plus** hardware is a different model (LAN DNS/filter). 
 | **Age & maturity policy presets** (one-click bundles for blocklists, screen time, device locks, and approvals by age bracket + bypass risk) | **Yes** | Partial (Screen Time age presets) | Partial | Partial | Partial (vendor “child profile” wizards) | Partial | Partial |
 | Access approval workflow | Yes | Partial | Partial | Partial | Partial | No | Partial |
 | Self-hosted / no vendor account | Yes | No | No | No | No | No | No |
-| Open source | Yes | No | No | No | No | No | No |
+| Source available (noncommercial licence) | Yes | No | No | No | No | No | No |
 
 **Guardian partial notes:**
 
@@ -225,7 +225,7 @@ Summary aligned with [PCMag’s 2026 parental control roundup](https://uk.pcmag.
 | Product | Review highlight | Overlap with Guardian | Guardian advantage | Guardian gap |
 |---------|------------------|----------------------|--------------------|--------------|
 | **FamiSafe** | Windows downtime, live screen viewer | Schedules, app block, web filter | Linux depth; self-host; desktop screenshots | Live screen view; mobile SaaS UX |
-| **McAfee Safe Family** | Windows app categories + AV bundle | App filtering, web categories | No McAfee bundle required; open source | Incognito/VPN-resistant filter marketing |
+| **McAfee Safe Family** | Windows app categories + AV bundle | App filtering, web categories | No McAfee bundle required; source-available | Incognito/VPN-resistant filter marketing |
 | **Kaspersky Safe Kids** | YouTube Safe Search on Windows | Web filter, schedules | No geo-blocked vendor; Nintendo/Xbox | YouTube-specific monitoring UI |
 | **Aura** | Safe Gaming chat scan (US, Windows) | Alerts only | Full PC policy stack; not gaming-only | AI gaming predator alerts |
 | **FamilyKeeper** | Fast setup, basics | Time, filter, location conceptually | Data custody; console agents | Turnkey 10-minute onboarding |
